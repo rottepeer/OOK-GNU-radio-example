@@ -1,5 +1,5 @@
 # GNU radio OOK example
-This GNU radio project receives a 433MHz signal from a cheap AliExpress wireless button and prints out the transmission as a series of bits. I included an image of my button in the `/img` folder.
+This GNU radio project receives a 433MHz OOK (On/Off Keying) signal from a cheap AliExpress wireless button and prints out the transmission as a series of bits. I included an image of my button in the `/img` folder.
 ## Requirements
 - SDR
 - Antenna
@@ -14,6 +14,7 @@ The SDR I used for this was the RTL-SDR V3, but anything should work as this is 
 From the signal source the complex samples go to a `Complex to Mag^2` block. That block returns the magnitude squared of the IQ sample. A stronger signal equals a higher magnitude. This magnitude is a float, but we want something binary so it goes to a `Threshold` block.
 
 If the magnutide goes over 150m it returns 1, but if it goes under 50m it returns 0, kind of like a Schmitt trigger. That way we get either a 1 or a 0. From here we go to the `1 in N` block which downsamples the signal. Later I will explain how much we need to downsample. This we feed into the `Embedded Python Block`.
+You can read the code in `ook_epy_block_1.py` or just open de GNU Radio file and view it there.
 
 ### How to calculate the 1 in N value
 ![Inspectrum](/img/inspectrum.jpg)
